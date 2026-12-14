@@ -93,11 +93,11 @@ export function TopBar({
   return (
     <header className="lg:col-span-2 lg:row-start-1 min-h-[40px] lg:h-[40px] w-full bg-[#111114] border-b border-[#222227] px-2 lg:px-3 py-1.5 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 select-none">
       {/* Left: Brand mark + Scene Switcher */}
-      <div className="flex items-center justify-between w-full lg:w-auto gap-2 lg:gap-3 min-w-0">
-        <div className="flex items-center gap-2 pr-2 lg:pr-3 lg:border-r border-[#222227] shrink-0">
+      <div className="flex items-center justify-between w-full lg:w-auto gap-2 lg:gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 pr-2 lg:pr-2.5 lg:border-r border-[#222227] shrink-0">
           <span className="inline-block w-2 h-2 bg-[#FF3B1D]" />
           <span className="font-mono-tabular text-[11px] font-bold tracking-[0.16em] lg:tracking-[0.18em] text-[#F4F4F5] uppercase">
-            MOTION ANATOMY
+            MOTION<span className="xl:inline lg:hidden inline"> ANATOMY</span>
           </span>
         </div>
 
@@ -111,7 +111,7 @@ export function TopBar({
                 type="button"
                 onClick={() => onSelectScene(idx)}
                 title={`${scene.definition.title} [${idx + 1}]`}
-                className={`h-[26px] px-2 lg:px-2.5 border font-mono-tabular text-[11px] tracking-[0.1em] uppercase cursor-pointer flex items-center gap-1.5 ${
+                className={`h-[26px] px-2 border font-mono-tabular text-[11px] tracking-[0.1em] uppercase cursor-pointer flex items-center gap-1.5 ${
                   active
                     ? 'bg-[#1A1A1F] border-[#FF3B1D] text-[#F4F4F5]'
                     : 'bg-[#09090B] border-[#222227] text-[#71717A] hover:text-[#F4F4F5] hover:border-[#3F3F46]'
@@ -128,7 +128,7 @@ export function TopBar({
       </div>
 
       {/* Center: Live Tabular Telemetry Strip */}
-      <div className="flex items-center justify-between lg:justify-start w-full lg:w-auto gap-2 lg:gap-4 font-mono-tabular text-[10px] lg:text-[11px] tracking-[0.06em] lg:tracking-[0.08em] shrink-0">
+      <div className="flex items-center justify-between lg:justify-start w-full lg:w-auto gap-2 lg:gap-3 font-mono-tabular text-[10px] lg:text-[11px] tracking-[0.06em] shrink-0">
         <div className="flex items-center gap-1.5">
           <span className="text-[#71717A]">TC</span>
           <span className="text-[#F4F4F5] font-semibold">{formatTimecode(frame, fps)}</span>
@@ -140,13 +140,13 @@ export function TopBar({
             {framePad}/{totalPad}
           </span>
         </div>
-        <div className="h-3 w-px bg-[#222227] hidden md:block" />
-        <div className="hidden md:flex items-center gap-1.5">
+        <div className="h-3 w-px bg-[#222227] hidden xl:block" />
+        <div className="hidden xl:flex items-center gap-1.5">
           <span className="text-[#71717A]">RATE</span>
           <span className="text-[#F4F4F5]">{fps} FPS</span>
         </div>
         <div className="h-3 w-px bg-[#222227]" />
-        <div className="flex items-center gap-1.5 lg:min-w-[116px]">
+        <div className="flex items-center gap-1.5 xl:min-w-[112px]">
           <span className="text-[#71717A]">PEAK</span>
           <span className="text-[#00E5FF] font-semibold">
             {Math.round(peakSpeed).toString().padStart(4, '0')} PX/S
@@ -161,7 +161,8 @@ export function TopBar({
             type="button"
             onClick={onToggleXRay}
             aria-pressed={showXRay}
-            className={`h-[26px] px-1.5 sm:px-2 lg:px-2.5 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.1em] uppercase cursor-pointer flex items-center gap-1 ${
+            title="Toggle X-Ray Telemetry [X]"
+            className={`h-[26px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase cursor-pointer flex items-center gap-1 ${
               showXRay
                 ? 'bg-[#1D1210] border-[#FF3B1D] text-[#F4F4F5]'
                 : 'bg-[#09090B] border-[#222227] text-[#71717A] hover:text-[#F4F4F5]'
@@ -169,7 +170,7 @@ export function TopBar({
           >
             <span className={`w-1.5 h-1.5 ${showXRay ? 'bg-[#FF3B1D]' : 'bg-[#3F3F46]'}`} />
             <span>
-              X-RAY<span className="hidden sm:inline"> [X]</span>
+              X-RAY<span className="hidden 2xl:inline"> [X]</span>
             </span>
           </button>
 
@@ -177,7 +178,8 @@ export function TopBar({
             type="button"
             onClick={onToggleOnionSkin}
             aria-pressed={showOnionSkin}
-            className={`h-[26px] px-1.5 sm:px-2 lg:px-2.5 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.1em] uppercase cursor-pointer flex items-center gap-1 ${
+            title="Toggle Onion Skin [O]"
+            className={`h-[26px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase cursor-pointer flex items-center gap-1 ${
               showOnionSkin
                 ? 'bg-[#0D1A1E] border-[#00E5FF] text-[#F4F4F5]'
                 : 'bg-[#09090B] border-[#222227] text-[#71717A] hover:text-[#F4F4F5]'
@@ -185,7 +187,7 @@ export function TopBar({
           >
             <span className={`w-1.5 h-1.5 ${showOnionSkin ? 'bg-[#00E5FF]' : 'bg-[#3F3F46]'}`} />
             <span>
-              ONION<span className="hidden sm:inline"> [O]</span>
+              ONION<span className="hidden 2xl:inline"> [O]</span>
             </span>
           </button>
 
@@ -193,14 +195,15 @@ export function TopBar({
             type="button"
             onClick={onToggleGrid}
             aria-pressed={showGrid}
-            className={`h-[26px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.1em] uppercase cursor-pointer flex items-center gap-1 ${
+            title="Toggle Composition Grid [G]"
+            className={`h-[26px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase cursor-pointer flex items-center gap-1 ${
               showGrid
                 ? 'bg-[#1A1A1F] border-[#F4F4F5] text-[#F4F4F5]'
                 : 'bg-[#09090B] border-[#222227] text-[#71717A] hover:text-[#F4F4F5]'
             }`}
           >
             <span>
-              GRID<span className="hidden sm:inline"> [G]</span>
+              GRID<span className="hidden 2xl:inline"> [G]</span>
             </span>
           </button>
 
@@ -209,7 +212,7 @@ export function TopBar({
             onClick={onToggleMute}
             aria-pressed={!isMuted}
             title="Toggle Hardware Audio [M]"
-            className={`h-[26px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.1em] uppercase cursor-pointer flex items-center gap-1 ${
+            className={`h-[26px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase cursor-pointer flex items-center gap-1 ${
               !isMuted
                 ? 'bg-[#1A160B] border-[#F59E0B] text-[#F4F4F5]'
                 : 'bg-[#09090B] border-[#222227] text-[#71717A] hover:text-[#F4F4F5]'
@@ -217,7 +220,7 @@ export function TopBar({
           >
             <span className={`w-1.5 h-1.5 ${!isMuted ? 'bg-[#F59E0B]' : 'bg-[#3F3F46]'}`} />
             <span>
-              SFX<span className="hidden sm:inline"> [M]</span>
+              SFX<span className="hidden 2xl:inline"> [M]</span>
             </span>
           </button>
 
