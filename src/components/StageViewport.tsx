@@ -46,12 +46,12 @@ export function StageViewport({
   }, [showOnionSkin, frame, definition, bezier]);
 
   return (
-    <main className="relative flex-1 h-full w-full bg-[#09090B] flex items-center justify-center p-4 overflow-hidden">
+    <main className="relative w-full lg:col-start-1 lg:row-start-2 lg:min-h-0 lg:h-full bg-[#09090B] flex items-center justify-center p-2 overflow-hidden">
       {/* Strict 16:9 Stage Frame */}
       <div
         className="relative w-full h-auto max-w-full max-h-full aspect-video border border-[#222227] bg-[#09090B] flex items-center justify-center"
         style={{
-          width: 'min(100%, calc((100vh - 188px) * 16 / 9))',
+          width: 'min(100%, calc((100dvh - 152px) * 16 / 9))',
         }}
       >
         {/* Corner hardware registration ticks */}
@@ -143,6 +143,7 @@ export function StageViewport({
             <XRayOverlay
               scene={definition}
               bezier={bezier}
+              layers={evaluation.layers}
               telemetry={evaluation.telemetry}
               hoveredLayerId={hoveredLayerId}
             />

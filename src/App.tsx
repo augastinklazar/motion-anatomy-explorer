@@ -107,7 +107,7 @@ export function App() {
   }, [timeline, handleResetBezier]);
 
   return (
-    <div className="h-screen w-screen overflow-hidden grid grid-rows-[40px_1fr_116px] bg-[#09090B] text-[#F4F4F5]">
+    <div className="min-h-dvh w-full flex flex-col lg:h-dvh lg:w-screen lg:overflow-hidden lg:grid lg:grid-cols-[1fr_292px] lg:grid-rows-[40px_1fr_96px] bg-[#09090B] text-[#F4F4F5]">
       <TopBar
         scenes={SCENES}
         activeSceneIndex={sceneIndex}
@@ -129,35 +129,16 @@ export function App() {
         onChangePlaybackRate={timeline.setPlaybackRate}
       />
 
-      {/* Main Workspace: Stage + 332px Right Inspector Rail */}
-      <div className="min-h-0 flex w-full overflow-hidden">
-        <StageViewport
-          scene={activeScene}
-          frame={timeline.frame}
-          bezier={activeBezier}
-          evaluation={evaluation}
-          showXRay={showXRay}
-          showOnionSkin={showOnionSkin}
-          showGrid={showGrid}
-          hoveredLayerId={hoveredLayerId}
-        />
-
-        <aside className="w-[332px] shrink-0 h-full bg-[#111114] border-l border-[#222227] flex flex-col overflow-hidden">
-          <BezierGraphEditor
-            scene={definition}
-            bezier={activeBezier}
-            onChangeBezier={handleChangeBezier}
-            onResetBezier={handleResetBezier}
-            frame={timeline.frame}
-            evaluation={evaluation}
-          />
-          <TelemetryInspector
-            telemetry={evaluation.telemetry}
-            hoveredLayerId={hoveredLayerId}
-            onHoverLayer={setHoveredLayerId}
-          />
-        </aside>
-      </div>
+      <StageViewport
+        scene={activeScene}
+        frame={timeline.frame}
+        bezier={activeBezier}
+        evaluation={evaluation}
+        showXRay={showXRay}
+        showOnionSkin={showOnionSkin}
+        showGrid={showGrid}
+        hoveredLayerId={hoveredLayerId}
+      />
 
       <TimelineScrubber
         scene={definition}
@@ -171,6 +152,22 @@ export function App() {
         onScrubFrame={timeline.setFrame}
         onPauseForScrub={() => timeline.setIsPlaying(false)}
       />
+
+      <aside className="w-full lg:w-[292px] lg:col-start-2 lg:row-start-2 lg:min-h-0 lg:h-full bg-[#111114] border-t lg:border-t-0 lg:border-l border-[#222227] flex flex-col lg:overflow-hidden">
+        <BezierGraphEditor
+          scene={definition}
+          bezier={activeBezier}
+          onChangeBezier={handleChangeBezier}
+          onResetBezier={handleResetBezier}
+          frame={timeline.frame}
+          evaluation={evaluation}
+        />
+        <TelemetryInspector
+          telemetry={evaluation.telemetry}
+          hoveredLayerId={hoveredLayerId}
+          onHoverLayer={setHoveredLayerId}
+        />
+      </aside>
     </div>
   );
 }

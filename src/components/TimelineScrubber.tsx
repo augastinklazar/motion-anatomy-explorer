@@ -48,23 +48,23 @@ export function TimelineScrubber({
   }
 
   return (
-    <footer className="h-[116px] w-full bg-[#111114] border-t border-[#222227] flex flex-col select-none">
+    <footer className="lg:col-span-2 lg:row-start-3 h-auto lg:h-[96px] w-full bg-[#111114] border-t border-[#222227] flex flex-col select-none">
       {/* Transport Bar */}
-      <div className="h-[40px] px-3 border-b border-[#222227] flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1">
+      <div className="h-[36px] px-2 lg:px-3 border-b border-[#222227] flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-1">
           <button
             type="button"
             onClick={() => onJumpKeyframe(-1)}
             title="Previous Keyframe [,]"
-            className="h-[26px] px-2 border border-[#222227] bg-[#09090B] hover:border-[#F59E0B] font-mono-tabular text-[11px] text-[#D4D4D8] cursor-pointer"
+            className="h-[24px] px-1.5 sm:px-2 border border-[#222227] bg-[#09090B] hover:border-[#F59E0B] font-mono-tabular text-[10px] sm:text-[11px] text-[#D4D4D8] cursor-pointer"
           >
-            |◀ KF
+            |◀<span className="hidden sm:inline"> KF</span>
           </button>
           <button
             type="button"
             onClick={() => onStepFrame(-1)}
             title="Step -1 Frame [←]"
-            className="h-[26px] px-2 border border-[#222227] bg-[#09090B] hover:border-[#F4F4F5] font-mono-tabular text-[11px] text-[#D4D4D8] cursor-pointer"
+            className="h-[24px] px-1.5 sm:px-2 border border-[#222227] bg-[#09090B] hover:border-[#F4F4F5] font-mono-tabular text-[10px] sm:text-[11px] text-[#D4D4D8] cursor-pointer"
           >
             -1F
           </button>
@@ -72,7 +72,7 @@ export function TimelineScrubber({
             type="button"
             onClick={onTogglePlay}
             title="Play / Pause [Space]"
-            className={`h-[26px] px-3.5 border font-mono-tabular text-[11px] font-semibold tracking-[0.1em] cursor-pointer ${
+            className={`h-[24px] px-2.5 sm:px-3.5 border font-mono-tabular text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] cursor-pointer ${
               isPlaying
                 ? 'bg-[#FF3B1D] border-[#FF3B1D] text-[#09090B]'
                 : 'bg-[#09090B] border-[#FF3B1D] text-[#F4F4F5]'
@@ -84,7 +84,7 @@ export function TimelineScrubber({
             type="button"
             onClick={() => onStepFrame(1)}
             title="Step +1 Frame [→]"
-            className="h-[26px] px-2 border border-[#222227] bg-[#09090B] hover:border-[#F4F4F5] font-mono-tabular text-[11px] text-[#D4D4D8] cursor-pointer"
+            className="h-[24px] px-1.5 sm:px-2 border border-[#222227] bg-[#09090B] hover:border-[#F4F4F5] font-mono-tabular text-[10px] sm:text-[11px] text-[#D4D4D8] cursor-pointer"
           >
             +1F
           </button>
@@ -92,15 +92,15 @@ export function TimelineScrubber({
             type="button"
             onClick={() => onJumpKeyframe(1)}
             title="Next Keyframe [.]"
-            className="h-[26px] px-2 border border-[#222227] bg-[#09090B] hover:border-[#F59E0B] font-mono-tabular text-[11px] text-[#D4D4D8] cursor-pointer"
+            className="h-[24px] px-1.5 sm:px-2 border border-[#222227] bg-[#09090B] hover:border-[#F59E0B] font-mono-tabular text-[10px] sm:text-[11px] text-[#D4D4D8] cursor-pointer"
           >
-            KF ▶|
+            <span className="hidden sm:inline">KF </span>▶|
           </button>
           <button
             type="button"
             onClick={onToggleLoop}
             aria-pressed={loop}
-            className={`ml-1 h-[26px] px-2 border font-mono-tabular text-[10px] tracking-[0.08em] cursor-pointer ${
+            className={`sm:ml-1 h-[24px] px-1.5 sm:px-2 border font-mono-tabular text-[10px] tracking-[0.08em] cursor-pointer ${
               loop
                 ? 'bg-[#1A1A1F] border-[#00E5FF] text-[#00E5FF]'
                 : 'bg-[#09090B] border-[#222227] text-[#71717A]'
@@ -118,7 +118,7 @@ export function TimelineScrubber({
         </div>
 
         {/* Shortcut Hint Strip */}
-        <div className="hidden lg:flex items-center gap-3 font-mono-tabular text-[10px] text-[#71717A]">
+        <div className="hidden lg:flex items-center gap-3 font-mono-tabular text-[10px] text-[#71717A] shrink-0">
           <span>SPACE PLAY</span>
           <span>←/→ ±1F</span>
           <span>SHIFT±10F</span>
@@ -127,7 +127,7 @@ export function TimelineScrubber({
       </div>
 
       {/* Interactive Frame Ruler & Keyframe Track */}
-      <div className="flex-1 px-4 flex items-center bg-[#09090B]">
+      <div className="flex-1 px-2 lg:px-4 py-1.5 lg:py-0 flex items-center bg-[#09090B]">
         <div
           ref={trackRef}
           role="slider"
@@ -148,13 +148,19 @@ export function TimelineScrubber({
           }}
           onPointerUp={() => setIsScrubbing(false)}
           onPointerCancel={() => setIsScrubbing(false)}
-          className="relative w-full h-[54px] border border-[#222227] bg-[#111114] cursor-ew-resize touch-none overflow-hidden"
+          className="relative w-full h-[46px] border border-[#222227] bg-[#111114] cursor-ew-resize touch-none overflow-hidden"
         >
           {/* Ruler ticks */}
           {ticks.map((f) => {
             const pct = (f / scene.totalFrames) * 100;
             const isMajor = f % 30 === 0;
             const isMid = f % 15 === 0;
+            const labelAlign =
+              f === 0
+                ? 'translate-x-0.5'
+                : f === scene.totalFrames
+                  ? '-translate-x-full -ml-0.5'
+                  : '-translate-x-1/2';
             return (
               <div
                 key={f}
@@ -163,11 +169,11 @@ export function TimelineScrubber({
               >
                 <div
                   className={`w-px ${
-                    isMajor ? 'h-4 bg-[#52525B]' : isMid ? 'h-2.5 bg-[#3F3F46]' : 'h-1.5 bg-[#27272E]'
+                    isMajor ? 'h-3.5 bg-[#52525B]' : isMid ? 'h-2 bg-[#3F3F46]' : 'h-1.5 bg-[#27272E]'
                   }`}
                 />
                 {isMajor && (
-                  <span className="block -translate-x-1/2 mt-0.5 font-mono-tabular text-[9px] text-[#71717A]">
+                  <span className={`block ${labelAlign} mt-0.5 font-mono-tabular text-[9px] text-[#71717A]`}>
                     {f}
                   </span>
                 )}
@@ -190,7 +196,7 @@ export function TimelineScrubber({
                   onScrubFrame(kf);
                 }}
                 style={{ left: `${pct}%` }}
-                className="absolute bottom-2.5 -translate-x-1/2 w-2.5 h-2.5 rotate-45 cursor-pointer border border-[#09090B]"
+                className="absolute bottom-2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 cursor-pointer border border-[#09090B]"
               >
                 <span
                   className={`block w-full h-full ${
@@ -206,7 +212,15 @@ export function TimelineScrubber({
             style={{ left: `${progressPct}%` }}
             className="absolute top-0 bottom-0 w-0.5 bg-[#FF3B1D] pointer-events-none"
           >
-            <div className="absolute -top-px -translate-x-1/2 px-1 py-px bg-[#FF3B1D] text-[#09090B] font-mono-tabular text-[9px] font-bold">
+            <div
+              className={`absolute -top-px px-1 py-px bg-[#FF3B1D] text-[#09090B] font-mono-tabular text-[9px] font-bold ${
+                progressPct < 3
+                  ? 'translate-x-0'
+                  : progressPct > 97
+                    ? '-translate-x-full'
+                    : '-translate-x-1/2'
+              }`}
+            >
               {Math.round(frame)}
             </div>
           </div>
