@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --border-hairline: #222227;
+  --ink-primary: #F4F4F5;
+  --ink-muted: #71717A;
+  --accent-vermilion: #FF3B1D;
+  --accent-cyan: #00E5FF;
+  --accent-amber: #F59E0B;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline scrollbars inside telemetry inspector only if needed on small screens */
+.hardware-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.hardware-scroll::-webkit-scrollbar-track {
+  background: #09090B;
+}
+.hardware-scroll::-webkit-scrollbar-thumb {
+  background: #222227;
+}
