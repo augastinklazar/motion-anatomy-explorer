@@ -1,9 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isAudioMuted,
+  isAudioSupported,
+  loadMutedPreference,
+  playKeyframePing,
+  playScrubTick,
+  playSwitchClick,
+  setAudioMuted,
+  unlockAudio,
+} from '../audio';
+import {
   cubicBezierSlope,
   evaluateSpring,
   solveCubicBezier,
 } from '../easing';
+import {
+  formatExportWatermark,
+  formatLoopFilename,
+  formatSnapshotFilename,
+  pickSupportedWebmMimeType,
+} from '../exporter';
 import { computeVelocityFromSampler, formatTimecode } from '../telemetry';
 import { SCENES } from '../../scenes';
 
@@ -85,5 +101,40 @@ describe('scene determinism', () => {
         }
       }
     }
+  });
+});
+
+describe('procedural audio synth degradation', () => {
+  it('degrades safely in Node/Vitest without AudioContext', () => {
+    expect(isAudioSupported()).toBe(false);
+    expect(unlockAudio()).toBe(false);
+    expect(loadMutedPreference()).toBe(false);
+
+    setAudioMuted(true);
+    expect(isAudioMuted()).toBe(true);
+    setAudioMuted(false);
+    expect(isAudioMuted()).toBe(false);
+
+    expect(() => playScrubTick(12)).not.toThrow();
+    expect(() => playKeyframePing()).not.toThrow();
+    expect(() => playSwitchClick()).not.toThrow();
+  });
+});
+
+describe('exporter formatting and capability checks', () => {
+  it('formats deterministic snapshot, loop filenames, and telemetry watermark', () => {
+    expect(formatSnapshotFilename('swiss-title', 34.4)).toBe(
+      'motion-anatomy-swiss-title-f034.png',
+    );
+    expect(formatLoopFilename('orbital-arc')).toBe(
+      'motion-anatomy-orbital-arc-loop.webm',
+    );
+    expect(
+      formatExportWatermark('bento-stagger', 48, { x1: 0.22, y1: 1, x2: 0.36, y2: 1 }),
+    ).toBe('MOTION ANATOMY // BENTO-STAGGER // F048 // CB(0.22,1.00,0.36,1.00)');
+  });
+
+  it('returns null safely when MediaRecorder is unavailable', () => {
+    expect(pickSupportedWebmMimeType()).toBeNull();
   });
 });

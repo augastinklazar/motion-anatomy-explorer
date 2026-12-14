@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type RefObject } from 'react';
 import { clamp } from '../engine/easing';
 import type { CubicBezierParams, SceneEvaluation, SceneModule } from '../engine/types';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../engine/telemetry';
@@ -13,6 +13,7 @@ interface StageViewportProps {
   showOnionSkin: boolean;
   showGrid: boolean;
   hoveredLayerId: string | null;
+  svgRef?: RefObject<SVGSVGElement | null>;
 }
 
 const ONION_PASSES = [
@@ -31,6 +32,7 @@ export function StageViewport({
   showOnionSkin,
   showGrid,
   hoveredLayerId,
+  svgRef,
 }: StageViewportProps) {
   const { definition, Stage } = scene;
 
@@ -61,6 +63,7 @@ export function StageViewport({
         <span className="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b border-r border-[#FF3B1D]" />
 
         <svg
+          ref={svgRef}
           viewBox={`0 0 ${STAGE_WIDTH} ${STAGE_HEIGHT}`}
           className="w-full h-full block bg-[#09090B]"
           preserveAspectRatio="xMidYMid meet"
