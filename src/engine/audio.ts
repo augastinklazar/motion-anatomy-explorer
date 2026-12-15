@@ -75,14 +75,8 @@ export function unlockAudio(): boolean {
 }
 
 function getActiveContext(): AudioContext | null {
-  if (mutedState) return null;
-  if (!audioCtx) {
-    if (!unlockAudio()) return null;
-  }
-  if (!audioCtx || audioCtx.state === 'closed') return null;
-  if (audioCtx.state === 'suspended') {
-    void audioCtx.resume().catch(() => {});
-  }
+  if (mutedState || !audioCtx || audioCtx.state === 'closed') return null;
+  if (audioCtx.state === 'suspended') return null;
   return audioCtx;
 }
 

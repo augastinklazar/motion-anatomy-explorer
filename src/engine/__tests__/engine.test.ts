@@ -119,6 +119,28 @@ describe('procedural audio synth degradation', () => {
     expect(() => playKeyframePing()).not.toThrow();
     expect(() => playSwitchClick()).not.toThrow();
   });
+
+  it('never constructs AudioContext prior to explicit user gesture unlockAudio()', () => {
+    let ctorCalls = 0;
+    const origWindow = globalThis.window;
+    (globalThis as unknown as { window: unknown }).window = {
+      AudioContext: function MockAudioContext() {
+        ctorCalls += 1;
+        return {
+          state: 'running',
+          resume: () => Promise.resolve(),
+        };
+      },
+    };
+    try {
+      playKeyframePing();
+      playScrubTick(5);
+      playSwitchClick();
+      expect(ctorCalls).toBe(0);
+    } finally {
+      (globalThis as unknown as { window: unknown }).window = origWindow;
+    }
+  });
 });
 
 describe('exporter formatting and capability checks', () => {
